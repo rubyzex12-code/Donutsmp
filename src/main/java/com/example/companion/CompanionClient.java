@@ -143,7 +143,7 @@ public class CompanionClient implements ClientModInitializer {
 			p.getX() + Math.sin(yaw) * 1.3 - Math.cos(yaw) * 0.9,   // behind + right
 			p.getY() + 1.9 + bob,
 			p.getZ() - Math.cos(yaw) * 1.3 - Math.sin(yaw) * 0.9);
-		Vec3d cur = pet.getPos();
+		Vec3d cur = new Vec3d(pet.getX(), pet.getY(), pet.getZ());
 		Vec3d next = cur.distanceTo(target) > 12 ? target : cur.lerp(target, 0.2);
 		pet.setPosition(next.x, next.y, next.z);
 		pet.setVelocity(Vec3d.ZERO);
@@ -424,7 +424,7 @@ public class CompanionClient implements ClientModInitializer {
 			o.add("auction", mapToJson(AUC));
 			o.add("orders", mapToJson(ORD));
 			JsonObject ph = new JsonObject();
-			HIST.forEach((k, h) -> { JsonArray a = new JsonArray(); for (double[] d : h) { a.add(d[0]); a.add(d[1]); } ph.add(k, a); });
+			HIST.forEach((k, hv) -> { JsonArray a = new JsonArray(); for (double[] d : hv) { a.add(d[0]); a.add(d[1]); } ph.add(k, a); });
 			o.add("priceHistory", ph);
 			JsonArray gj = new JsonArray();
 			for (String[] g : GONE) { JsonArray a = new JsonArray(); a.add(g[0]); a.add(g[1]); gj.add(a); }
